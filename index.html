@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title> </title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background-color: #000000;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Стили и анимация пульсации для стартовой картинки */
+  #start-btn {
+    width: 140px; /* Размер пульсирующей картинки */
+    height: auto;
+    cursor: pointer;
+    animation: pulse 1.5s infinite ease-in-out;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 0.85; }
+    50% { transform: scale(1.15); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.85; }
+  }
+
+  /* Скрытое видео на весь экран */
+  #main-video {
+    display: none;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover; /* Замените на contain, если не нужно обрезать края видео */
+  }
+</style>
+</head>
+<body>
+
+  <!-- Стартовая пульсирующая картинка -->
+  <img id="start-btn" src="icon.png" alt="Tap" onclick="startExperience()">
+
+  <!-- Видео и отдельный звук -->
+  <video id="main-video" src="video.mp4" playsinline loop muted></video>
+  <audio id="main-audio" src="audio.mp3" loop></audio>
+
+  <script>
+    function startExperience() {
+      const btn = document.getElementById('start-btn');
+      const video = document.getElementById('main-video');
+      const audio = document.getElementById('main-audio');
+      const docEl = document.documentElement;
+
+      // 1. Разворачиваем на весь экран (скрываем адресную строку)
+      if (docEl.requestFullscreen) {
+        docEl.requestFullscreen().catch(() => {});
+      } else if (docEl.webkitRequestFullscreen) {
+        docEl.webkitRequestFullscreen();
+      }
+
+      // 2. Прячем картинку и показываем видео
+      btn.style.display = 'none';
+      video.style.display = 'block';
+
+      // 3. Запускаем видео и отдельный звук синхронно
+      video.play();
+      audio.play();
+    }
+  </script>
+
+</body>
+</html>
